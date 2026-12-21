@@ -1,4 +1,4 @@
-FROM golang:1.24-trixie AS build
+FROM golang:1.26-trixie AS build
 
 ADD . /src/friendbot
 WORKDIR /src/friendbot
