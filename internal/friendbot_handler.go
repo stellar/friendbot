@@ -86,8 +86,10 @@ func (handler *FriendbotHandler) loadAddress(ctx context.Context, r *http.Reques
 
 	address := r.Form.Get("addr")
 	if address == "" {
-		span.SetStatus(codes.Error, "missing destination account address")
+		err := errors.New("missing destination account address")
+		span.SetStatus(codes.Error, err.Error())
 		span.SetAttributes(attribute.String("error.type", "missing_parameter"))
+		return "", err
 	}
 
 	unescaped, err := url.QueryUnescape(address)
