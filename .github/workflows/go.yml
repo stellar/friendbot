@@ -31,9 +31,11 @@ jobs:
         with:
           fetch-depth: 0 # required for new-from-rev option in .golangci.yml
       - uses: ./.github/actions/setup-go
+        with:
+          go-version: "1.26.12"
       - uses: golangci/golangci-lint-action@v7
         with:
-          version: v2.1.6 # this is the golangci-lint version
+          version: v2.9.0 # this is the golangci-lint version
           github-token: ${{ secrets.GITHUB_TOKEN }}
           only-new-issues: true
 
@@ -41,7 +43,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04]
-        go: ["1.24"]
+        go: ["1.26.12"]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v3
@@ -54,7 +56,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04]
-        go: ["1.24"]
+        go: ["1.26.12"]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v3
@@ -71,7 +73,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-22.04]
-        go: ["1.24"]
+        go: ["1.26.12"]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v3
